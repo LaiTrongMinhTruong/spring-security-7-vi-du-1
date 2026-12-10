@@ -38,38 +38,10 @@
             <button class="btn btn-primary btn-full" type="submit">Đăng nhập</button>
         </form>
 
-        <div class="demo-box">
-            <div class="demo-title">Tài khoản mẫu (nhấn để điền nhanh)</div>
-            <div class="demo-list">
-                <button type="button" class="demo-chip"
-                        onclick="fillLogin('trungnh@hcmute.edu.vn', '123456')">
-                    <span class="badge badge-admin">ADMIN</span>
-                    <span>trungnh@hcmute.edu.vn</span>
-                </button>
-                <button type="button" class="demo-chip"
-                        onclick="fillLogin('user@iotstar.vn', '123456')">
-                    <span class="badge badge-user">USER</span>
-                    <span>user@iotstar.vn</span>
-                </button>
-                <button type="button" class="demo-chip"
-                        onclick="fillLogin('locked@iotstar.vn', '123456')">
-                    <span class="badge badge-disabled">LOCKED</span>
-                    <span>locked@iotstar.vn</span>
-                </button>
-            </div>
-        </div>
-
         <div class="auth-footer">
             <a th:href="@{/}">&larr; Quay lại trang chủ</a>
         </div>
     </div>
 </div>
-
-<script>
-    function fillLogin(email, password) {
-        document.getElementById('email').value = email;
-        document.getElementById('password').value = password;
-    }
-</script>
 </body>
 </html>

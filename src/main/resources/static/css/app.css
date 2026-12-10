@@ -568,48 +568,6 @@ tbody tr:hover {
     border: 1px solid #bbf7d0;
 }
 
-.demo-box {
-    margin-top: 22px;
-    padding-top: 18px;
-    border-top: 1px dashed var(--border);
-}
-
-.demo-title {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 10px;
-}
-
-.demo-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.demo-chip {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    padding: 8px 10px;
-    background: var(--surface-soft);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    font-size: 13px;
-    color: var(--text);
-    cursor: pointer;
-    text-align: left;
-    transition: all 0.15s ease;
-}
-
-.demo-chip:hover {
-    border-color: var(--primary);
-    background: #eff6ff;
-}
-
 .auth-footer {
     text-align: center;
     margin-top: 18px;
