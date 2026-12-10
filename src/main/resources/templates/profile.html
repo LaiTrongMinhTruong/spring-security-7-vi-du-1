@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layouts/layout :: head('Hồ sơ cá nhân')}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="container page-main narrow">
+    <div class="page-title">
+        <div>
+            <h1>Hồ sơ cá nhân</h1>
+            <p class="subtitle">Dữ liệu được chuyển đổi từ Entity sang <code>UserDTO</code> bằng MapStruct</p>
+        </div>
+        <a th:href="@{/}" class="btn btn-secondary">Về trang chủ</a>
+    </div>
+
+    <section class="panel" th:if="${currentUser != null}">
+        <div class="profile-banner">
+            <div class="avatar-circle"
+                 th:text="${#strings.substring(currentUser.fullName, 0, 1).toUpperCase()}">A</div>
+            <div>
+                <h2 th:text="${currentUser.fullName}">Họ và tên</h2>
+                <p class="muted" th:text="${currentUser.email}">email@domain.com</p>
+            </div>
+        </div>
+
+        <div class="info-grid mt-20">
+            <div class="info-item">
+                <span class="info-label">Mã người dùng (ID)</span>
+                <strong th:text="'#' + ${currentUser.id}">#1</strong>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Vai trò</span>
+                <span>
+                    <span class="badge"
+                          th:classappend="${currentUser.roleName == 'ADMIN'} ? 'badge-admin' : 'badge-user'"
+                          th:text="${currentUser.roleName}">USER</span>
+                </span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Quyền Spring Security</span>
+                <strong sec:authentication="principal.authorities">[ROLE_USER]</strong>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Trạng thái kích hoạt</span>
+                <strong th:text="${currentUser.enabled ? 'ACTIVE' : 'DISABLED'}">ACTIVE</strong>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{layouts/layout :: footer}"></footer>
+</body>
+</html>

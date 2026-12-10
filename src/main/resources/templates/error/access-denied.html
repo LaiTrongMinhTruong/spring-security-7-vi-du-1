@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Không có quyền truy cập')}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="container page-main narrow">
+    <section class="panel error-panel">
+        <div class="error-code">403</div>
+        <h1>Không có quyền truy cập</h1>
+        <p class="subtitle">
+            Tài khoản hiện tại không có quyền truy cập vào tài nguyên này.
+            Khu vực <code>/dashboard</code> chỉ dành riêng cho quản trị viên (<code>ROLE_ADMIN</code>).
+        </p>
+        <div class="hero-actions center mt-20">
+            <a th:href="@{/}" class="btn btn-primary">Quay lại trang chủ</a>
+            <a th:href="@{/profile}" class="btn btn-secondary">Xem hồ sơ cá nhân</a>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{layouts/layout :: footer}"></footer>
+</body>
+</html>

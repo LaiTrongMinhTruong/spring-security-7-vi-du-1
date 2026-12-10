@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<!--
+    Layout fragment thuan Thymeleaf (KHONG su dung Thymeleaf Layout Dialect theo yeu cau Vi du 1).
+    Cac trang con su dung th:replace="~{layouts/layout :: head('...')}" va th:replace="~{layouts/layout :: footer}".
+-->
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' · IOTSTAR SHOP'">IOTSTAR SHOP</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<footer th:fragment="footer" class="footer">
+    <div class="container footer-inner">
+        <span>&copy; 2026 <strong>IOTSTAR SHOP</strong> · Spring Boot 4.1.1 &amp; Spring Security 7</span>
+        <span class="muted">Ví dụ 1: Email Login · MapStruct · Thymeleaf Fragment (No Layout Dialect)</span>
+    </div>
+</footer>
+</body>
+</html>

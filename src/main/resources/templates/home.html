@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layouts/layout :: head('Trang chủ')}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="container page-main">
+    <section class="hero-card">
+        <div class="hero-content">
+            <span class="eyebrow">Spring Boot 4.1.1 · Spring Security 7 · MapStruct</span>
+            <h1>Chào mừng đến với IOTSTAR SHOP</h1>
+            <p class="hero-desc">
+                Demo hoàn chỉnh cho <strong>Ví dụ 1</strong>: Đăng nhập bằng Email qua Spring Security 7,
+                ánh xạ Entity &harr; DTO bằng MapStruct, phân quyền theo Role và tái sử dụng giao diện
+                Thymeleaf bằng <code>th:replace</code> (không sử dụng Layout Dialect).
+            </p>
+            <div class="hero-actions">
+                <a sec:authorize="isAnonymous()" th:href="@{/login}" class="btn btn-primary">
+                    Đăng nhập ngay
+                </a>
+                <a sec:authorize="isAuthenticated()" th:href="@{/profile}" class="btn btn-primary">
+                    Xem hồ sơ của tôi
+                </a>
+                <a sec:authorize="hasRole('ADMIN')" th:href="@{/dashboard}" class="btn btn-secondary">
+                    Mở Admin Dashboard
+                </a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-box">
+                <span class="stat-label">Tổng tài khoản</span>
+                <strong class="stat-value" th:text="${totalUsers}">0</strong>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Đang hoạt động</span>
+                <strong class="stat-value" th:text="${activeUsers}">0</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- Thong tin phien dang nhap hien tai (chi hien thi khi da dang nhap) -->
+    <section class="panel mt-24" th:if="${currentUser != null}">
+        <div class="panel-header">
+            <h2>Phiên đăng nhập hiện tại</h2>
+            <span class="badge"
+                  th:classappend="${currentUser.roleName == 'ADMIN'} ? 'badge-admin' : 'badge-user'"
+                  th:text="'ROLE_' + ${currentUser.roleName}">ROLE_USER</span>
+        </div>
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="info-label">Họ và tên</span>
+                <strong th:text="${currentUser.fullName}">System Administrator</strong>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Email đăng nhập</span>
+                <strong th:text="${currentUser.email}">trungnh@hcmute.edu.vn</strong>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Trạng thái</span>
+                <strong class="text-success" th:text="${currentUser.enabled ? 'Đang hoạt động' : 'Đã khóa'}">Đang hoạt động</strong>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Ngày tạo</span>
+                <strong th:text="${#temporals.format(currentUser.createdAt, 'dd/MM/yyyy HH:mm')}">10/12/2026</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- Huong dan kiem thu phan quyen -->
+    <section class="cards-3 mt-24">
+        <article class="feature-card">
+            <h3>Xác thực Email + BCrypt</h3>
+            <p>
+                <code>CustomUserDetailsService</code> truy vấn <code>User</code> kèm <code>Role</code>
+                bằng <code>JOIN FETCH</code> và kiểm tra mật khẩu mã hóa BCrypt.
+            </p>
+        </article>
+        <article class="feature-card">
+            <h3>Phân quyền đa vai trò</h3>
+            <p>
+                Tài khoản <code>ADMIN</code> truy cập được <code>/dashboard</code>.
+                Tài khoản <code>USER</code> truy cập được <code>/profile</code> và nhận trang 403 khi vào <code>/dashboard</code>.
+            </p>
+        </article>
+        <article class="feature-card">
+            <h3>Thymeleaf không dùng Dialect</h3>
+            <p>
+                Sử dụng hoàn toàn <code>th:fragment</code> và <code>th:replace</code> cho
+                <code>layouts/layout.html</code> và <code>fragments/header.html</code>.
+            </p>
+        </article>
+    </section>
+</main>
+
+<footer th:replace="~{layouts/layout :: footer}"></footer>
+</body>
+</html>
