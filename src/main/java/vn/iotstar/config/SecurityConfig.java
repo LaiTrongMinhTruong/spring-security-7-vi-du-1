@@ -68,7 +68,7 @@ public class SecurityConfig {
             AuthenticationFailureHandler loginFailureHandler) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/login", "/css/**", "/images/**", "/error", "/access-denied").permitAll()
+                        .requestMatchers("/", "/login", "/css/**", "/images/**", "/favicon.ico", "/error", "/access-denied").permitAll()
                         .requestMatchers("/dashboard", "/admin/**").hasRole("ADMIN")
                         .requestMatchers("/profile").authenticated()
                         .anyRequest().authenticated()
